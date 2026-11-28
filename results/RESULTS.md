@@ -13,6 +13,7 @@ Official scorer, dev set: 660 instances, 277 reversible pairs.
 | Majority class (always FORWARD\_ENTAILMENT) | 0.129 | 0.000 | 0.000 |
 
 | TF-IDF + logistic regression | 0.501 | 0.809 | 0.520 |
+| Starter kit, DistilBERT-multilingual, 1 epoch, seed 42 (CPU, \~11 min) | 0.417 | 0.386 | 0.292 |
 
 
 
