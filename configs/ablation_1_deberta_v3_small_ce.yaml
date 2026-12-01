@@ -1,0 +1,20 @@
+experiment_name: ablation_1_deberta_v3_small_ce
+model_name: microsoft/deberta-v3-small
+max_length: 64
+batch_size: 32
+epochs: 4
+lr: 2.0e-05
+weight_decay: 0.01
+seeds:
+- 42
+- 100
+- 2027
+rev_perm:
+- 1
+- 0
+- 2
+- 3
+neg_label_id: 3
+use_paired_batch: false
+train_on_reversed_twins: false
+lambda_cons: 0.0
