@@ -130,7 +130,19 @@ def check_results(root):
         except Exception as e:  # noqa: BLE001
             add("WARN", f"could not read {f}: {e}")
     add("PASS", f"{len(files)} scored run(s) saved")
-    add("TODO", "multi-seed results (mean +/- std) not yet checkable: need >=3 seeds per variant")
+    import re as _re
+    from pathlib import Path as _P
+    _res = _P(__file__).resolve().parent.parent / "results"
+    _runs = {}
+    for _d in _res.glob("dev_track1_*_seed*_scores"):
+        _m = _re.match(r"dev_track1_(.+)_seed(\d+)_scores$", _d.name)
+        if _m and (_d / "scores.json").exists():
+            _runs.setdefault(_m.group(1), []).append(_m.group(2))
+    _ok = {k: v for k, v in _runs.items() if len(v) >= 3}
+    if len(_ok) >= 3:
+        add("PASS", f"multi-seed results: {len(_ok)} variants with >=3 scored seeds each ({', '.join(sorted(_ok))})")
+    else:
+        add("TODO", f"multi-seed results: only {len(_ok)} variant(s) with >=3 scored seeds (need 3 variants)")
 
 
 def check_submissions(root):
