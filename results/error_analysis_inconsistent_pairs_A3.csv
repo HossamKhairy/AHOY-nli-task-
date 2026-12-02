@@ -1,0 +1,23 @@
+base,text1,text2,gold_orig,pred_orig,gold_flip,pred_flip
+dico_phrasis_0000370__en-en,over Syria action,on Syria military action,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT,FORWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000405__en-en,at Morsi rally,at Morsi rallies,BACKWARD_ENTAILMENT,EQUIVALENCE,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT
+dico_phrasis_0000432__en-en,with a big necklace,with a black top and a necklace,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT
+dico_phrasis_0000499__en-en,inside and black and white furry enclosure,"inside a cow-schemed , fur-covered dome",BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT,FORWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000568__en-en,Parked white double decker bus,A red and white double decker bus is parked,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT
+dico_phrasis_0000641__en-en,over Bhutto murder,In Bhutto Death,EQUIVALENCE,NEGATIVE_OTHER,EQUIVALENCE,BACKWARD_ENTAILMENT
+dico_phrasis_0000711__en-en,to pay off,of bribing,EQUIVALENCE,NEGATIVE_OTHER,EQUIVALENCE,EQUIVALENCE
+dico_phrasis_0000817__en-en,on a rocky seashore,on rocks next to water,EQUIVALENCE,FORWARD_ENTAILMENT,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0000825__en-en,across snow-covered ground,through the snow,EQUIVALENCE,NEGATIVE_OTHER,EQUIVALENCE,EQUIVALENCE
+dico_phrasis_0000876__en-en,2 French Journalists,Two French journalists,EQUIVALENCE,BACKWARD_ENTAILMENT,EQUIVALENCE,EQUIVALENCE
+dico_phrasis_0000895__en-en,in Texas fertilizer plant blast,of Texas fertiliser plant blast,EQUIVALENCE,EQUIVALENCE,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0000936__en-en,fresh election for president,fresh presidential election,EQUIVALENCE,EQUIVALENCE,EQUIVALENCE,BACKWARD_ENTAILMENT
+dico_phrasis_0000948__en-en,over police violence,over police crackdown,EQUIVALENCE,NEGATIVE_OTHER,EQUIVALENCE,EQUIVALENCE
+dico_phrasis_0000952__en-en,as rupee collapse,as rupee crisis,EQUIVALENCE,EQUIVALENCE,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0000954__en-en,martial arts clubs,Martial Arts Schools,EQUIVALENCE,EQUIVALENCE,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0001069__en-en,for asylum,for granting asylum,EQUIVALENCE,BACKWARD_ENTAILMENT,EQUIVALENCE,EQUIVALENCE
+dico_phrasis_0001080__en-en,weapons that use toxic chemicals,'s chemical weapons,EQUIVALENCE,FORWARD_ENTAILMENT,EQUIVALENCE,EQUIVALENCE
+dico_phrasis_0001386__en-en,7 Palestinians,Palestinian,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT
+dico_phrasis_0001506__en-en,two puppies,Two dogs,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0001659__en-en,$ 30 billion oil link,$ 25bn oil link,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0001794__en-en,at barn animals,a sheep,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0001817__en-en,down a river,in water,FORWARD_ENTAILMENT,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT
