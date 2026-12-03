@@ -1,4 +1,4 @@
-import argparse, json, random, sys
+import argparse, json, os, random, sys
 from pathlib import Path
 import numpy as np, pandas as pd, torch
 from torch.utils.data import Dataset, DataLoader
@@ -11,7 +11,15 @@ from losses import ReversalEquivariantLoss
 LABEL_LIST = ["BACKWARD_ENTAILMENT", "FORWARD_ENTAILMENT", "EQUIVALENCE", "NEGATIVE_OTHER"]
 LABEL_MAP = {l: i for i, l in enumerate(LABEL_LIST)}
 REPO = Path(__file__).resolve().parent.parent
-DATA_ROOT = Path("/content/SemEval-2027-Task-2-DiCo-NLI/final_data")
+
+
+def default_data_root():
+    """Organizers' data: $DICO_DATA_ROOT if set, else the sibling folder ../SemEval-2027-Task-2-DiCo-NLI/final_data."""
+    env = os.environ.get("DICO_DATA_ROOT")
+    return Path(env) if env else REPO.parent / "SemEval-2027-Task-2-DiCo-NLI" / "final_data"
+
+
+DATA_ROOT = default_data_root()
 
 def seed_everything(seed):
     random.seed(seed); np.random.seed(seed)
@@ -69,6 +77,15 @@ def main():
     rev_on_ce = bool(cfg["train_on_reversed_twins"])
     perm = torch.tensor(cfg["rev_perm"], device=device)
 
+    # Optional loss options (absent in the ablation configs, so A1-A3 are unchanged)
+    cw = cfg.get("class_weights")           # 4 floats in LABEL_LIST order, e.g. [1, 1, 1, 2]
+    if cw is not None:
+        assert len(cw) == 4, "class_weights needs 4 values in LABEL_LIST order"
+        assert cw[0] == cw[1], "BACKWARD and FORWARD weights must be equal (the reversed view swaps them)"
+        cw = torch.tensor(cw, dtype=torch.float)
+        print("class weights:", dict(zip(LABEL_LIST, cw.tolist())))
+    label_smoothing = float(cfg.get("label_smoothing", 0.0))
+
     train_ds = DiCoDataset(train_df, tok, cfg["max_length"], paired)
     dev_ds = DiCoDataset(dev_df, tok, cfg["max_length"], False)
     dev_loader = DataLoader(dev_ds, batch_size=cfg["batch_size"], shuffle=False)
@@ -83,7 +100,8 @@ def main():
 
         model = AutoModelForSequenceClassification.from_pretrained(cfg["model_name"], num_labels=4).to(device)
         crit = ReversalEquivariantLoss(rev_perm=cfg["rev_perm"], neg_label_id=cfg["neg_label_id"],
-                                       lambda_cons=cfg["lambda_cons"]).to(device)
+                                       lambda_cons=cfg["lambda_cons"], class_weights=cw,
+                                       label_smoothing=label_smoothing).to(device)
         opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
         total = len(train_loader) * cfg["epochs"]
         sched = get_linear_schedule_with_warmup(opt, int(0.1 * total), total)

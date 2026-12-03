@@ -1,6 +1,6 @@
 # SemEval-2027 Task 2: DiCo-NLI (Track 1, English)
 
-Course project (NLP, Fall 2026), team **AHOY(02-24-03403)**. We fine-tune DeBERTa-v3-small for directional, reversal-consistent natural language inference over short phrase pairs, and compare three training variants.
+Course project (NLP, Fall 2026), team **AHOY(02-24-03403)**. We fine-tune DeBERTa-v3-small for directional, reversal-consistent natural language inference over short phrase pairs, and compare three training variants. **Scope: development phase only** (see "Submission and registration").
 
 ## Contents
 - [Task and data](#task-and-data)
@@ -40,39 +40,52 @@ pip install -r requirements.txt
 Dependencies are pinned in `requirements.txt` (torch 2.4.1, transformers 4.48.3, numpy 1.26.4, pandas 2.2.2, scikit-learn 1.5.2, pyyaml 6.0.4).
 
 ## Data
-Clone the organizers' repository; the scripts read `final_data/` from it:
+Clone the organizers' repository **next to this repository** (the scripts and the official scorer expect it as the sibling folder `../SemEval-2027-Task-2-DiCo-NLI`):
 ```bash
-git clone https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI /content/SemEval-2027-Task-2-DiCo-NLI
+git clone https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI ../SemEval-2027-Task-2-DiCo-NLI
 ```
-The default data location is `/content/SemEval-2027-Task-2-DiCo-NLI/final_data`. To use another location, pass `--data_root <path>/final_data` to the scripts.
+The data are read from `../SemEval-2027-Task-2-DiCo-NLI/final_data`. To use another data location set the environment variable `DICO_DATA_ROOT=<path>/final_data` (or pass `--data_root`); `scripts/score_dev.py` accepts `--organizers-dir` for the scorer. The base model `microsoft/deberta-v3-small` is downloaded from the Hugging Face Hub on first use (internet access needed).
 
 ## Reproducing the results
-Each command trains all three seeds of one variant and writes one dev predictions file per seed to `results/dev_track1_<experiment>_seed<k>_predictions.csv`:
+Run everything from the repository root with the virtual environment active.
+
+### Option A: verify the reported numbers (CPU, 2-3 minutes)
+The predictions of all runs are committed in `results/`. Re-running the baselines, re-scoring all predictions with the official scorer and re-running the error analysis reproduces every table:
+```bash
+python src/baselines.py --data-dir ../SemEval-2027-Task-2-DiCo-NLI/final_data
+python scripts/score_dev.py --name majority
+python scripts/score_dev.py --name tfidf
+for e in ablation_1_deberta_v3_small_ce ablation_2_deberta_v3_small_rev_cons ablation_3_deberta_v3_small_sym_aug; do
+  for s in 42 100 2027; do python scripts/score_dev.py --name ${e}_seed${s}; done
+done
+python scripts/error_analysis.py
+git status --short results      # expected: no output, every regenerated file is identical to the committed one
+```
+Expected: `accuracy 0.7879`, `Twin pairs: 277`, `Saved 22 inconsistent pairs`, `Fixed by A3: 19 | Broken by A3: 16 | Both wrong: 124`; scores as in the Results table below.
+
+### Option B: retrain from scratch (GPU, about 1 hour on a Colab T4)
+Each command trains all three seeds of one variant and writes one dev predictions file per seed to `results/dev_track1_<experiment>_seed<k>_predictions.csv`; then score them as in Option A:
 ```bash
 python src/train_equivariant.py --config configs/ablation_1_deberta_v3_small_ce.yaml
 python src/train_equivariant.py --config configs/ablation_2_deberta_v3_small_rev_cons.yaml
 python src/train_equivariant.py --config configs/ablation_3_deberta_v3_small_sym_aug.yaml
 ```
-Score every run with the official scorer (writes `results/dev_track1_<name>_scores/`), then run the error analysis (writes `results/error_analysis_*.csv`):
-```bash
-for e in ablation_1_deberta_v3_small_ce ablation_2_deberta_v3_small_rev_cons ablation_3_deberta_v3_small_sym_aug; do
-  for s in 42 100 2027; do python scripts/score_dev.py --name ${e}_seed${s}; done
-done
-python scripts/error_analysis.py
-python scripts/check_project.py --no-fetch
-```
-Baselines:
-```bash
-python src/baselines.py --data-dir <path>/final_data
-python scripts/score_dev.py --name majority
-python scripts/score_dev.py --name tfidf
-```
-The starter-kit reference runs are in `third_party/starter_kit` with outputs in `results/starterkit_*`.
+Runtime on a Colab T4: the three seeds of A1 took about 6 minutes; A2 and A3 take longer because of the second forward pass. In our environment, re-training reproduced the per-seed HardCons scores exactly; other hardware may differ in the last decimals. The starter-kit reference runs are in `third_party/starter_kit` with outputs in `results/starterkit_*`.
 
-Runtime on a Colab T4: the three seeds of A1 took about 6 minutes; A2 and A3 take longer because of the second forward pass. In our environment, re-training reproduced the per-seed HardCons scores exactly; other hardware may differ in the last decimals.
+### Weak-class optimization experiments (Role 4)
+`configs/optimization/` holds A3 plus a class-weighted cross-entropy (weight 2.0 and 3.0 on `NEGATIVE_OTHER`; the only change against A3 is `class_weights`). Train, score and compare against A3:
+```bash
+python src/train_equivariant.py --config configs/optimization/exp4a_a3_negweight2.yaml
+python src/train_equivariant.py --config configs/optimization/exp4b_a3_negweight3.yaml
+for e in exp4a_a3_negweight2 exp4b_a3_negweight3; do for s in 42 100 2027; do python scripts/score_dev.py --name ${e}_seed${s}; done; done
+python scripts/compare_runs.py ablation_3_deberta_v3_small_sym_aug exp4a_a3_negweight2 exp4b_a3_negweight3
+```
+Status: the configs and tooling are in place; results will be added here once the runs are completed.
+
+Optional repository self-check (team tool, not needed to reproduce results): `python scripts/check_project.py --no-fetch`.
 
 ## Results
-Dev set, official scorer, mean ± std (population std, ddof=0) over seeds 42, 100 and 2027:
+Development set, official scorer, mean ± std (population std, ddof=0) over seeds 42, 100 and 2027:
 
 | Variant | Consistency weight (lambda) | CE on reversed view | Weighted F1 | Macro F1 | SoftCons | HardCons |
 |---|---|---|---|---|---|---|
@@ -86,6 +99,8 @@ Error analysis (`scripts/error_analysis.py`, A3 seed 2027): NEGATIVE_OTHER is th
 
 ## Submission and registration
 **Codabench dev-phase result** (submission ID 1080246, 2026-12-03, A3 seed 2027, Track 1 English): weighted F1 **0.7874**, SoftCons **0.8664**, HardCons **0.7942**, matching our local run of the official scorer. The "ALL-4" aggregate is -1.0 because only Track 1 was submitted. The submitted file is `submissions/dev_phase_submission.zip`.
+
+**Evaluation (test) phase: not entered.** The final evaluation phase falls outside our course schedule, so all reported results are development-set results and no test results exist.
 
 Registration: Codabench team **AHOY(02-24-03403)**.
 

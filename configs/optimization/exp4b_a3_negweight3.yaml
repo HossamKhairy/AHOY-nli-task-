@@ -1,0 +1,27 @@
+experiment_name: exp4b_a3_negweight3
+model_name: microsoft/deberta-v3-small
+max_length: 64
+batch_size: 32
+epochs: 4
+lr: 2.0e-05
+weight_decay: 0.01
+seeds:
+- 42
+- 100
+- 2027
+rev_perm:
+- 1
+- 0
+- 2
+- 3
+neg_label_id: 3
+use_paired_batch: true
+train_on_reversed_twins: true
+lambda_cons: 0.5
+# Role 4 (weak-class optimization): A3 plus a class-weighted cross-entropy. The ONLY change vs A3 is class_weights.
+# Order: BACKWARD_ENTAILMENT, FORWARD_ENTAILMENT, EQUIVALENCE, NEGATIVE_OTHER
+class_weights:
+- 1.0
+- 1.0
+- 1.0
+- 3.0

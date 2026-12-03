@@ -40,5 +40,3 @@ transformers==4.48.3
 typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
-
-pyyaml==6.0.4

@@ -4,6 +4,7 @@ Usage: python scripts/error_analysis.py [--data_root PATH/final_data] [--seed 20
 Writes results/error_analysis_{confusion_A3,errors_A3,inconsistent_pairs_A3,twin_consistency}.csv
 """
 import argparse
+import os
 from pathlib import Path
 import pandas as pd
 from sklearn.metrics import confusion_matrix, classification_report
@@ -34,7 +35,7 @@ def twins(d):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data_root", default="/content/SemEval-2027-Task-2-DiCo-NLI/final_data")
+    ap.add_argument("--data_root", default=os.environ.get("DICO_DATA_ROOT", str(REPO.parent / "SemEval-2027-Task-2-DiCo-NLI" / "final_data")))
     ap.add_argument("--seed", type=int, default=2027, help="seed of the submitted system")
     args = ap.parse_args()
     res = REPO / "results"
