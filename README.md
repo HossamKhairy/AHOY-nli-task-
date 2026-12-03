@@ -115,7 +115,7 @@ We used an AI assistant (Anthropic Claude) for writing, debugging and restructur
 | Omar Medhat | **Baselines and data pipeline.** Majority-class and TF-IDF + logistic-regression baselines, the organizers' DistilBERT starter-kit reference runs (`src/baselines.py`, `results/dev_track1_majority_*`, `results/dev_track1_tfidf_*`, `results/starterkit_*`), and the data loading and tokenization (`DiCoDataset` in `src/train_equivariant.py`). |
 | Ahmed Abdelgelil | **Core model and training pipeline.** DeBERTa-v3-small classifier setup and training loop (AdamW, linear warmup schedule, gradient clipping), fixed-seed handling, and the YAML experiment configs (`src/train_equivariant.py`, `configs/`). |
 | Hossam Khairy | **Reversal-consistency loss and ablation design.** Symmetric-KL reversal-consistency loss (`src/losses.py`), the on-the-fly reversed view, and the design and 3-seed runs of ablation variants A1, A2 and A3 (`configs/`, `results/dev_track1_ablation_*`). |
-| Yara Hossam | **Performance optimization on the weak classes.** No experiments completed yet; this row will be updated when they have been run. |
+| Yara Hossam | **Performance optimization on the weak classes.** |
 
 ## References
 - Organizers' task repository and starter kit: https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI (an official task citation was not yet available).
